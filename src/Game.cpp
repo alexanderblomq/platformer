@@ -8,7 +8,7 @@ Game::Game() {
    mWindow = sf::RenderWindow( sf::VideoMode( { 200, 200 } ), "platformer",
          sf::Style::Default, sf::State::Fullscreen);
    objects.push_back(std::make_unique<Player>(0.f, 0.f));
-   objects.push_back(std::make_unique<Platform>(0.f, 0.f, 10.f, 5.f));
+//   objects.push_back(std::make_unique<Platform>(0.f, 0.f, 500.f, 100.f));
 }
 
 void Game::run() {
@@ -31,6 +31,12 @@ void Game::processEvents() {
       if (event->is<sf::Event::Closed>())
       {
          mWindow.close();
+      }
+      else if(const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
+      {
+         switch(keyPressed->scancode) {
+            case sf::Keyboard::Scancode::A:
+         }
       }
    }
 }

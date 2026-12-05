@@ -16,6 +16,7 @@ class Platform : public Object {
       float mHeight;
       sf::RectangleShape rectangle;
       sf::Color color; 
+      bool movingRight;
 };
 
 #endif
